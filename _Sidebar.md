@@ -1,5 +1,5 @@
 ### [Home](https://github.com/krevi27/FiniteStateMachine/wiki)
 
-### Definition
+### [Definition](https://github.com/krevi27/FiniteStateMachine/wiki/Definition)
 
-### Implementation
+### [Implementation](https://github.com/krevi27/FiniteStateMachine/wiki/Implementation)
