@@ -5,6 +5,6 @@
 
 # When to use Swift Finite State Machine
 
-You can use for everything, as long as you know the user states and where you allow him to go next, accordingly to the actual state
-# My need and what made me create this class.
+You can use for everything, as long as you know the user states and where you allow him to go next, accordingly to the actual state.
+# My need and what made me create this class
 When i was developing a game, me and my team got into a problem, we had to find a solution in order to know how we would control the player. An example: The player jumps, when jumping, we can't allow him to duck. To make this happen we needed a State Algorithm, something to help us know where the player is and where he can go. All the Finite State Machines in the internet were different from what we wanted to use, so instead of using one finite state machine, i created another one to our game. I made this to help our game and to learn how a finite state machine would work.
