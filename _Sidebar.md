@@ -4,4 +4,4 @@
 ### [Definition](https://github.com/krevi27/FiniteStateMachine/wiki/Definition)
 * What a Finite State Machine is all about?
 ### [Implementation](https://github.com/krevi27/FiniteStateMachine/wiki/Implementation)
-* Under construction :D
+* How to use the Finite State Machine Object :D
