@@ -13,7 +13,7 @@ enum PlayerActions{
     case IdleToJump, JumpToIdle, IdleToDuck, DuckToIdle, AliveToDead, DeadToIdle
 }
 ```
-3. Third you must **declare** your **finite state machine** as a **property** in the object, giving to the Finite State Machine both of the hashable objects in this order: States Hashable Object for the paramater ( State: Hashable ) and an Action Hashable Object for the parameter ( ActionTypes: Hashable )
+3. Third you must **declare** your **finite state machine** as a **property** in the object, giving to the Finite State Machine both of the hashable objects, in this order: States Hashable Object for the paramater ( State: Hashable ) and an Action Hashable Object for the parameter ( ActionTypes: Hashable )
 ```swift
 class Player {
     var finiteStateMachine: FiniteStateMachine<PlayerStates, PlayerActions>?
@@ -35,24 +35,24 @@ self.finiteStateMachine?.addAction(.DuckToIdle, from: .Duck, to: .Idle)
 ```
 ## How to operate the Finite State Machine
 ### You have three ways of operating the state machine
-1. Asking the finite state machine if a action is valid giving the actual state
-2. Asking the finite state machine to execute an action. The action will only be executed if a action is valid
-3. Asking the finite state machine to execute an action with a completion. The action and the completion will only be executed if a action is valid
+1. Asking the finite state machine if an action is valid giving the actual state
+2. Asking the finite state machine to execute an action. The action will only be executed if an action is valid
+3. Asking the finite state machine to execute an action with a completion. The action and the completion will only be executed if an action is valid
 
 ### Example
-* This code will ask the finite state machine if action **.IdleToJump** is valid. The giving state in the object in this instant is .Idle, so the method will return **True**.
+* This code will ask the finite state machine if the action **.IdleToJump** is valid. The giving state in the object in this instant is .Idle, so the method will return **True**.
 ```swift
 player.finiteStateMachine?.canAdvanceTo(action: .IdleToJump)
 ```
-* This code will ask the finite state machine again if action **.JumpToIdle **is valid. Different from the other Action, this one is not valid, the finite state machine does not support a action **.JumpToIdle** if the actual state still **.Idle**
+* This code will ask the finite state machine again if the action **.JumpToIdle **is valid. Different from the other Action, this one is not valid, the finite state machine does not support the action **.JumpToIdle** if the actual state still **.Idle**
 ```swift
 player.finiteStateMachine?.canAdvanceTo(action: .JumpToIdle)
 ```
-* To make the action **.JumpToIdle** a valid one, first we must ask the finite state machine to execute a action **.IdleToJump**
+* To make the action **.JumpToIdle** a valid one, first we must ask the finite state machine to execute the action **.IdleToJump**
 ```swift
 player.finiteStateMachine?.advanceTo(action: .IdleToJump)
 ```
-* Now that we are in State **.Jump** we can ask the finite state machine again to execute another action **.JumpToIdle**. Now, we're using completion to print after the action is done and the states are changed
+* Now that we are in State **.Jump** we can ask the finite state machine, again, to execute another action **.JumpToIdle**. Now, we're using completion to print after the action is done, and the states are changed
 ```swift
 player.finiteStateMachine?.advanceTo(action: .JumpToIdle, completion: { (old, new) in
     print("Coming from Idle and going to Duck")
