@@ -44,7 +44,7 @@ self.finiteStateMachine?.addAction(.DuckToIdle, from: .Duck, to: .Idle)
 ```swift
 player.finiteStateMachine?.canExecute(action: .IdleToJump)
 ```
-* This code will ask the finite state machine again if the action **.JumpToIdle **is valid. Different from the other Action, this one is not valid, the finite state machine does not support the action **.JumpToIdle** if the actual state still **.Idle**
+* This code will ask the finite state machine again if the action **.JumpToIdle** is valid. Different from the other Action, this one is not valid, the finite state machine does not support the action **.JumpToIdle** if the actual state still **.Idle**
 ```swift
 player.finiteStateMachine?.canExecute(action: .JumpToIdle)
 ```
